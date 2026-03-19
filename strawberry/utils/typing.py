@@ -213,7 +213,7 @@ def _get_namespace_from_ast(
     elif (
         isinstance(expr, ast.Subscript)
         and isinstance(expr.value, ast.Name)
-        and expr.value.id in {"list", "List"}
+        and expr.value.id in {"list", "List", "Optional"}
     ):
         extra.update(_get_namespace_from_ast(expr.slice, globalns, localns))
     elif (
